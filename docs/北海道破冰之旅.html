@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 北海道冬日破冰 7日6夜｜旅程手帳</title>
+
+  <!-- 旅程首頁自動登記 Meta -->
+  <meta name="trip:title" content="2027 北海道冬日破冰 7日6夜">
+  <meta name="trip:destination" content="札幌・小樽・函館・紋別">
+  <meta name="trip:start" content="2027-02-✱✱">
+  <meta name="trip:end" content="2027-02-✱✱">
+  <meta name="trip:emoji" content="❄️">
+  <meta name="trip:theme" content="pink">
+  <meta name="trip:desc" content="破冰船、雪祭夜燈、湯咖哩與五稜郭雪景。">
+
+  <!-- Google Fonts: Noto Sans TC & Zen Maru Gothic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-paper: #FAF6EC;
+      --grid-line: rgba(92, 64, 51, 0.07);
+      --primary: #5C4033;
+      --primary-light: #8C6A58;
+      --accent-pink: #E8989A;
+      --accent-pink-soft: rgba(232, 152, 154, 0.32);
+      --accent-matcha: #7A9A7E;
+      --accent-matcha-soft: rgba(122, 154, 126, 0.28);
+      --card-bg: #FFFDF9;
+      --border-dashed: rgba(92, 64, 51, 0.28);
+      --shadow-soft: 0 4px 14px rgba(92, 64, 51, 0.08);
+      --radius-card: 16px;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-round: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 88px 0;
+      background-color: var(--bg-paper);
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--primary);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* 頂部返回首頁連結 */
+    .top-bar {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 12px 16px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .trip-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      color: var(--primary);
+      font-family: var(--font-round);
+      font-weight: 700;
+      font-size: 0.88rem;
+      background: rgba(255, 253, 249, 0.9);
+      border: 1.5px dashed var(--primary-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(92, 64, 51, 0.06);
+      transition: transform 0.15s ease;
+    }
+
+    .trip-back:active {
+      transform: scale(0.96);
+    }
+
+    .trip-badge-mini {
+      font-family: var(--font-round);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* 主容器 */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 8px 16px 20px;
+    }
+
+    /* 日式車票 / 登機證標題區 */
+    .ticket-header {
+      position: relative;
+      background: var(--card-bg);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 16px 18px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .ticket-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--accent-pink),
+        var(--accent-pink) 10px,
+        var(--accent-matcha) 10px,
+        var(--accent-matcha) 20px
+      );
+    }
+
+    .ticket-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-family: var(--font-round);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      letter-spacing: 1px;
+    }
+
+    .ticket-title {
+      font-family: var(--font-round);
+      font-size: 1.38rem;
+      font-weight: 900;
+      margin: 6px 0 8px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ticket-route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F6EFE2;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      border: 1px solid rgba(92, 64, 51, 0.14);
+    }
+
+    .route-point {
+      text-align: center;
+    }
+
+    .route-code {
+      font-family: var(--font-round);
+      font-size: 1.25rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .route-name {
+      font-size: 0.72rem;
+      color: var(--primary-light);
+      margin-top: 2px;
+    }
+
+    .route-mid {
+      flex: 1;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    .route-line {
+      position: relative;
+      height: 2px;
+      background: repeating-linear-gradient(to right, var(--primary) 0, var(--primary) 5px, transparent 5px, transparent 9px);
+      margin: 6px 0;
+    }
+
+    .route-plane {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #F6EFE2;
+      padding: 0 6px;
+      font-size: 0.95rem;
+    }
+
+    .ticket-divider {
+      position: relative;
+      border-top: 2px dashed var(--border-dashed);
+      margin: 12px -18px 10px;
+    }
+
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: "";
+      position: absolute;
+      top: -9px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-paper);
+      border: 2px solid var(--primary);
+    }
+
+    .ticket-divider::before {
+      left: -10px;
+    }
+
+    .ticket-divider::after {
+      right: -10px;
+    }
+
+    .ticket-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 0.76rem;
+    }
+
+    .meta-item span {
+      display: block;
+      color: var(--primary-light);
+      font-size: 0.68rem;
+    }
+
+    .meta-item strong {
+      font-family: var(--font-round);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    /* Sticky Day 橫向滑動頁籤 */
+    .day-tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 236, 0.94);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin: 0 -16px 12px;
+      border-bottom: 1.5px dashed rgba(92, 64, 51, 0.18);
+    }
+
+    .day-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 16px;
+      scrollbar-width: none;
+    }
+
+    .day-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .day-tab {
+      flex: 0 0 auto;
+      border: 1.5px solid var(--primary);
+      background: var(--card-bg);
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 6px 13px;
+      font-family: var(--font-round);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 0 rgba(92, 64, 51, 0.15);
+    }
+
+    .day-tab .d-num {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .day-tab .d-date {
+      display: block;
+      font-size: 0.68rem;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+
+    .day-tab.active {
+      background: var(--primary);
+      color: #FFFDF9;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(92, 64, 51, 0.25);
+    }
+
+    /* 當日標題橫幅 */
+    .day-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, rgba(232, 152, 154, 0.22), rgba(122, 154, 126, 0.22));
+      border: 1.5px solid rgba(92, 64, 51, 0.22);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+    }
+
+    .day-banner-left h2 {
+      margin: 0;
+      font-family: var(--font-round);
+      font-size: 1.08rem;
+      font-weight: 900;
+    }
+
+    .day-banner-left p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--primary-light);
+    }
+
+    .hotel-pill {
+      background: var(--card-bg);
+      border: 1.5px solid var(--accent-matcha);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-round);
+      white-space: nowrap;
+    }
+
+    /* 行程卡片 + 紙膠帶 + 紀念印章 */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .event-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(92, 64, 51, 0.24);
+      border-radius: var(--radius-card);
+      padding: 18px 16px 14px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.15s ease;
+    }
+
+    /* 半透明紙膠帶 (Washi Tape) */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 22px;
+      width: 82px;
+      height: 20px;
+      background: var(--accent-pink-soft);
+      border-left: 2px dotted rgba(255, 255, 255, 0.7);
+      border-right: 2px dotted rgba(255, 255, 255, 0.7);
+      transform: rotate(-3.5deg);
+      box-shadow: 0 1px 3px rgba(92, 64, 51, 0.1);
+      pointer-events: none;
+    }
+
+    .event-card:nth-child(even) .washi-tape {
+      left: auto;
+      right: 76px;
+      background: var(--accent-matcha-soft);
+      transform: rotate(3deg);
+    }
+
+    .event-card:nth-child(3n) .washi-tape {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(232, 152, 154, 0.35),
+        rgba(232, 152, 154, 0.35) 6px,
+        rgba(255, 253, 249, 0.5) 6px,
+        rgba(255, 253, 249, 0.5) 12px
+      );
+      transform: rotate(-2deg);
+    }
+
+    /* 右上角圓形日式紀念印章 (Stamp) */
+    .stamp {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px double var(--accent-pink);
+      color: #C85A5E;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-round);
+      font-weight: 900;
+      font-size: 0.72rem;
+      line-height: 1.05;
+      transform: rotate(12deg);
+      opacity: 0.88;
+      background: rgba(255, 253, 249, 0.75);
+      box-shadow: inset 0 0 0 1.5px rgba(232, 152, 154, 0.45);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .stamp.matcha {
+      border-color: var(--accent-matcha);
+      color: #4E7353;
+      box-shadow: inset 0 0 0 1.5px rgba(122, 154, 126, 0.45);
+      transform: rotate(-10deg);
+    }
+
+    .stamp.brown {
+      border-color: var(--primary-light);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1.5px rgba(92, 64, 51, 0.3);
+      transform: rotate(8deg);
+    }
+
+    .stamp small {
+      font-size: 0.52rem;
+      letter-spacing: 0.5px;
+      opacity: 0.8;
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      padding-right: 54px;
+    }
+
+    .time-pill {
+      font-family: var(--font-round);
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: #F4ECE0;
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(92, 64, 51, 0.16);
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(122, 154, 126, 0.18);
+      color: #446648;
+    }
+
+    .cat-tag.food {
+      background: rgba(232, 152, 154, 0.25);
+      color: #A8464A;
+    }
+
+    .cat-tag.transit {
+      background: rgba(92, 64, 51, 0.12);
+      color: var(--primary);
+    }
+
+    .place-title {
+      font-family: var(--font-round);
+      font-size: 1.06rem;
+      font-weight: 900;
+      margin: 2px 0 6px;
+      padding-right: 54px;
+      color: var(--primary);
+    }
+
+    .place-note {
+      font-size: 0.85rem;
+      color: #6B5144;
+      background: #FAF6EE;
+      border-left: 3px solid var(--accent-matcha);
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 11px;
+    }
+
+    .place-note ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+    }
+
+    .place-note li {
+      margin-bottom: 2px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #FFFDF9;
+      font-family: var(--font-round);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(92, 64, 51, 0.2);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .map-btn:active {
+      transform: scale(0.97);
+    }
+
+    .map-btn.secondary {
+      background: #FFFDF9;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      box-shadow: none;
+      font-size: 0.78rem;
+      padding: 6px 11px;
+    }
+
+    /* 分頁切換區塊 */
+    .tab-page {
+      display: none;
+    }
+
+    .tab-page.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 區塊通用卡片（匯率與清單） */
+    .notebook-box {
+      position: relative;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(92, 64, 51, 0.26);
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-heading {
+      font-family: var(--font-round);
+      font-size: 1.12rem;
+      font-weight: 900;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed var(--border-dashed);
+      padding-bottom: 8px;
+    }
+
+    /* 匯率與記帳樣式 */
+    .rate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .field-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary-light);
+      font-family: var(--font-round);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid rgba(92, 64, 51, 0.28);
+      border-radius: 10px;
+      background: #FAF6EC;
+      color: var(--primary);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-matcha);
+      background: #FFFDF9;
+    }
+
+    .convert-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: #F5EDE0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .convert-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--primary-light);
+    }
+
+    .convert-box strong {
+      font-family: var(--font-round);
+      font-size: 1.12rem;
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent-matcha);
+      color: #FFFDF9;
+      font-family: var(--font-round);
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(122, 154, 126, 0.32);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .expense-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(232, 152, 154, 0.2);
+      border: 1px dashed var(--accent-pink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+
+    .expense-summary strong {
+      font-family: var(--font-round);
+      font-size: 1rem;
+    }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .expense-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FAF6EC;
+      border: 1px solid rgba(92, 64, 51, 0.16);
+      border-radius: 10px;
+      padding: 8px 11px;
+    }
+
+    .exp-info {
+      flex: 1;
+      padding-right: 8px;
+    }
+
+    .exp-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .exp-sub {
+      font-size: 0.72rem;
+      color: var(--primary-light);
+    }
+
+    .exp-amounts {
+      text-align: right;
+      font-family: var(--font-round);
+    }
+
+    .exp-jpy {
+      font-weight: 900;
+      font-size: 0.92rem;
+    }
+
+    .exp-conv {
+      font-size: 0.7rem;
+      color: var(--primary-light);
+    }
+
+    .del-btn {
+      margin-left: 8px;
+      border: none;
+      background: rgba(232, 152, 154, 0.3);
+      color: #9E3E42;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 行前清單 Checklist */
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      font-family: var(--font-round);
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #EDE4D3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-pink), var(--accent-matcha));
+      transition: width 0.25s ease;
+    }
+
+    .check-group-title {
+      font-family: var(--font-round);
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--primary-light);
+      margin: 12px 0 6px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background: #FAF6EC;
+      border: 1px solid rgba(92, 64, 51, 0.15);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-matcha);
+      cursor: pointer;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+
+    .add-check-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .add-check-row button {
+      flex: 0 0 auto;
+      padding: 0 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #FFFDF9;
+      font-family: var(--font-round);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 底部固定導覽列 */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 2px solid var(--primary);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 14px rgba(92, 64, 51, 0.08);
+    }
+
+    .nav-btn {
+      flex: 1;
+      max-width: 160px;
+      border: none;
+      background: transparent;
+      color: var(--primary-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      font-family: var(--font-round);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn .nav-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: rgba(232, 152, 154, 0.25);
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部返回首頁列（三個分頁共用，常駐左上角） -->
+  <div class="top-bar">
+    <a class="trip-back" href="index.html">← 旅程手帳</a>
+    <span class="trip-badge-mini">HOKKAIDO WINTER 2027</span>
+  </div>
+
+  <div class="container">
+
+    <!-- ==================== 分頁 1：每日行程 ==================== -->
+    <section id="page-itinerary" class="tab-page active">
+      <!-- 日式車票 / 登機證標題區 -->
+      <header class="ticket-header">
+        <div class="ticket-top-row">
+          <span>BOARDING PASS・WINTER EXPRESS</span>
+          <span>7 DAYS / 6 NIGHTS</span>
+        </div>
+        <h1 class="ticket-title">❄️ 北海道冬日破冰 7日6夜</h1>
+
+        <div class="ticket-route">
+          <div class="route-point">
+            <div class="route-code">HKG</div>
+            <div class="route-name">香港赤鱲角</div>
+          </div>
+          <div class="route-mid">
+            <div style="font-size:0.68rem;font-weight:700;color:var(--primary-light);">HX ✱✱✱ / HX ✱✱✱</div>
+            <div class="route-line"><span class="route-plane">✈️</span></div>
+            <div style="font-size:0.68rem;color:var(--primary-light);">札幌・小樽・函館</div>
+          </div>
+          <div class="route-point">
+            <div class="route-code">CTS</div>
+            <div class="route-name">新千歲機場</div>
+          </div>
+        </div>
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-meta">
+          <div class="meta-item">
+            <span>出發 / 回程</span>
+            <strong>2/✱✱ — 2/✱✱</strong>
+          </div>
+          <div class="meta-item">
+            <span>札幌住宿 (4晚)</span>
+            <strong>ANA Crowne Plaza</strong>
+          </div>
+          <div class="meta-item">
+            <span>函館住宿 (2晚)</span>
+            <strong>湯之川 燈之湯</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- 頂部固定 Day 1 ~ Day 7 橫向滑動頁籤 -->
+      <div class="day-tabs-wrap">
+        <div class="day-tabs" id="dayTabs"></div>
+      </div>
+
+      <!-- 當日行程內容區 -->
+      <div id="dayContent"></div>
+    </section>
+
+    <!-- ==================== 分頁 2：匯率與記帳 ==================== -->
+    <section id="page-expense" class="tab-page">
+      <div class="notebook-box">
+        <div class="washi-tape"></div>
+        <h2 class="section-heading">
+          <span>💴 日圓即時換算 & 記帳本</span>
+          <span style="font-size:0.74rem;color:var(--primary-light);">自動儲存</span>
+        </h2>
+
+        <div class="rate-grid">
+          <div class="field-group">
+            <label for="rateTwd">1 JPY ＝ 台幣 (TWD)</label>
+            <input type="number" id="rateTwd" step="0.0001" value="0.215">
+          </div>
+          <div class="field-group">
+            <label for="rateHkd">1 JPY ＝ 港幣 (HKD)</label>
+            <input type="number" id="rateHkd" step="0.0001" value="0.052">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="jpyInput">輸入日幣金額 (JPY ¥)</label>
+          <input type="number" id="jpyInput" placeholder="例如：3500" inputmode="decimal">
+        </div>
+
+        <div class="convert-preview">
+          <div class="convert-box">
+            <span>約合台幣 (TWD)</span>
+            <strong id="previewTwd">NT$ 0</strong>
+          </div>
+          <div class="convert-box">
+            <span>約合港幣 (HKD)</span>
+            <strong id="previewHkd">HK$ 0.0</strong>
+          </div>
+        </div>
+
+        <div class="rate-grid">
+          <div class="field-group">
+            <label for="expTitle">消費項目</label>
+            <input type="text" id="expTitle" placeholder="例如：小丑漢堡 / Montbell">
+          </div>
+          <div class="field-group">
+            <label for="expCat">分類</label>
+            <select id="expCat">
+              <option value="🍜 美食">🍜 美食</option>
+              <option value="🛍️ 購物">🛍️ 購物</option>
+              <option value="🚃 交通">🚃 交通</option>
+              <option value="🎫 門票體驗">🎫 門票體驗</option>
+              <option value="🏨 住宿雜支">🏨 住宿雜支</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="addExpenseBtn">＋ 記下一筆消費</button>
+      </div>
+
+      <div class="notebook-box">
+        <h2 class="section-heading">
+          <span>📒 旅費支出明細</span>
+          <button id="clearExpBtn" style="border:none;background:none;color:#A8464A;font-size:0.75rem;cursor:pointer;font-weight:700;">清空全部</button>
+        </h2>
+
+        <div class="expense-summary">
+          <div>
+            <div style="font-size:0.72rem;color:var(--primary-light);">累計日幣支出</div>
+            <strong id="totalJpy">¥ 0</strong>
+          </div>
+          <div style="text-align:right;">
+            <div id="totalTwd" style="font-weight:700;">NT$ 0</div>
+            <div id="totalHkd" style="font-size:0.76rem;color:var(--primary-light);">HK$ 0.0</div>
+          </div>
+        </div>
+
+        <div class="expense-list" id="expenseList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：行前清單 ==================== -->
+    <section id="page-checklist" class="tab-page">
+      <div class="notebook-box">
+        <div class="washi-tape"></div>
+        <h2 class="section-heading">
+          <span>🎒 北海道雪季行前清單</span>
+          <span id="checkCountBadge" style="font-size:0.8rem;color:var(--accent-matcha);">0 / 0</span>
+        </h2>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>打包完成度</span>
+            <span id="checkPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div id="checklistContainer"></div>
+
+        <div class="add-check-row">
+          <input type="text" id="newCheckInput" placeholder="新增自訂打包項目...">
+          <button id="addCheckBtn">新增</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- 底部固定導覽列 -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="page-itinerary">
+      <span class="nav-icon">📅</span>
+      <span>每日行程</span>
+    </button>
+    <button class="nav-btn" data-target="page-expense">
+      <span class="nav-icon">💴</span>
+      <span>匯率與記帳</span>
+    </button>
+    <button class="nav-btn" data-target="page-checklist">
+      <span class="nav-icon">🎒</span>
+      <span>行前清單</span>
+    </button>
+  </nav>
+
+  <script>
+    // ==================== 1. 行程資料庫 ====================
+    const itineraryData = [
+      {
+        day: "Day 1",
+        date: "2/✱✱ (四)",
+        title: "抵達雪國札幌・夜聖代與湯咖哩",
+        subtitle: "新千歲入境 → 札幌市區 Check-in → 戶外裝備與宵夜巡禮",
+        hotel: "ANA Crowne Plaza Sapporo",
+        events: [
+          {
+            time: "09:25 - 15:15",
+            category: "航班交通",
+            catClass: "transit",
+            stampTop: "出發",
+            stampBot: "FLIGHT",
+            stampColor: "brown",
+            name: "香港航空 HX ✱✱✱（HKG → CTS 新千歲機場）",
+            note: "抵達新千歲機場後，前往 B1 搭乘 JR 快速 Airport 號（約 37 分鐘）直達 JR 札幌站。",
+            mapQuery: "New Chitose Airport",
+            extraMaps: []
+          },
+          {
+            time: "16:30",
+            category: "住宿入住",
+            catClass: "",
+            stampTop: "下榻",
+            stampBot: "HOTEL",
+            stampColor: "matcha",
+            name: "ANA Crowne Plaza Sapporo（札幌全日空皇冠假日酒店）",
+            note: "位於 JR 札幌站步行約 7 分鐘、地鐵東豐線札幌站 21 號出口旁，雪地拖行李最方便。",
+            mapQuery: "ANA Crowne Plaza Sapporo",
+            extraMaps: []
+          },
+          {
+            time: "17:45",
+            category: "戶外購物",
+            catClass: "",
+            stampTop: "採買",
+            stampBot: "GEAR",
+            stampColor: "matcha",
+            name: "Montbell 札幌店（赤れんがテラス / 札幌站周邊）",
+            note: "先補齊雪地防滑冰爪、保暖手套、毛帽或中層羽絨，接下來幾天破冰船與雪祭都用得上。",
+            mapQuery: "mont-bell Sapporo Akarenga Terrace",
+            extraMaps: []
+          },
+          {
+            time: "19:30",
+            category: "晚餐・聖代",
+            catClass: "food",
+            stampTop: "必吃",
+            stampBot: "GOURMET",
+            stampColor: "",
+            name: "札幌晚餐候選 ＆ 夜聖代（Night Parfait）",
+            note: "<ul><li><strong>奧芝商店</strong>：鮮蝦湯頭湯咖哩名店</li><li><strong>Tiger Curry</strong>：濃郁系人氣湯咖哩</li><li><strong>串鳥</strong>：高 CP 值北海道平價串燒</li><li><strong>はまっこ（滨子）</strong>：道產海鮮居酒屋</li><li><strong>Night Parfait</strong>：薄野區飯後必吃大人系夜聖代（如 Parfaiteria PaL / Sato）</li></ul>",
+            mapQuery: "Parfaiteria PaL Sapporo",
+            extraMaps: [
+              { label: "📍 奧芝商店", query: "Okushiba Shoten Sapporo" },
+              { label: "📍 Tiger Curry", query: "Tiger Curry Sapporo" },
+              { label: "📍 串鳥札幌站前", query: "Kushidori Sapporo" }
+            ]
+          }
+        ]
+      },
+      {
+        day: "Day 2",
+        date: "2/✱✱ (五)",
+        title: "鄂霍次克海破冰船・炎居酒屋",
+        subtitle: "網走／紋別流冰破冰體驗 → 返回札幌大口吃串燒",
+        hotel: "ANA Crowne Plaza Sapporo",
+        events: [
+          {
+            time: "全日行程",
+            category: "冬日限定",
+            catClass: "",
+            stampTop: "絕景",
+            stampBot: "DRIFT ICE",
+            stampColor: "",
+            name: "北海道破冰船體驗（紋別 Garinko 號 / 網走極光號）",
+            note: "建議參加札幌出發的一日巴士團或提早預約船班。甲板海風極冷，務必戴毛帽、圍巾與貼暖暖包！",
+            mapQuery: "Mombetsu Garinko Station",
+            extraMaps: [
+              { label: "📍 網走流冰觀光破冰船", query: "Abashiri Drift Ice Sightseeing & Icebreaker Ship" }
+            ]
+          },
+          {
+            time: "20:30",
+            category: "居酒屋晚餐",
+            catClass: "food",
+            stampTop: "乾杯",
+            stampBot: "IZAKAYA",
+            stampColor: "",
+            name: "炭火居酒屋 炎（札幌站／大通周邊分店）",
+            note: "北海道超人氣連鎖居酒屋，主打鹽味雞肉丸（生つくね）與超值無限暢飲（飲み放題），適合破冰船回來暖身。",
+            mapQuery: "Sumibi Izakaya En Sapporo",
+            extraMaps: []
+          }
+        ]
+      },
+      {
+        day: "Day 3",
+        date: "2/✱✱ (六)",
+        title: "小樽運河雪景・Workman 挖寶",
+        subtitle: "JR 函館本線沿海雪景 → 小樽漫步 → Workman 機能服飾採購",
+        hotel: "ANA Crowne Plaza Sapporo",
+        events: [
+          {
+            time: "10:00",
+            category: "浪漫小鎮",
+            catClass: "",
+            stampTop: "打卡",
+            stampBot: "OTARU",
+            stampColor: "",
+            name: "小樽運河 ＆ 堺町通商店街",
+            note: "從札幌搭 JR 約 35 分鐘（坐右側靠海座位風景最美）。必逛北一硝子、小樽音樂盒堂，品嚐 LeTAO 雙層起司蛋糕與海鮮丼。",
+            mapQuery: "Otaru Canal",
+            extraMaps: []
+          },
+          {
+            time: "15:30",
+            category: "機能購物",
+            catClass: "",
+            stampTop: "必買",
+            stampBot: "WORKMAN",
+            stampColor: "matcha",
+            name: "Workman Plus / WORKMAN Girls（小樽或札幌分店）",
+            note: "日本超高性價比防風防水雪靴、保暖內搭與戶外工作服神店，冬季防滑靴款常缺碼，看到合適尺寸直接入手！",
+            mapQuery: "Workman Plus Otaru",
+            extraMaps: [
+              { label: "📍 札幌市區 Workman", query: "WORKMAN Plus Sapporo" }
+            ]
+          }
+        ]
+      },
+      {
+        day: "Day 4",
+        date: "2/✱✱ (日)",
+        title: "前進函館・金森倉庫花火與元町夜燈",
+        subtitle: "特急北斗號南下 → 湯之川溫泉 → 函館冬日花火與百萬夜景",
+        hotel: "湯之川溫泉 燈之湯",
+        events: [
+          {
+            time: "08:43 - 12:34",
+            category: "JR 特急",
+            catClass: "transit",
+            stampTop: "移動",
+            stampBot: "JR HOKUTO",
+            stampColor: "brown",
+            name: "JR 特急北斗號（札幌 → 函館）",
+            note: "車程約 3 小時 51 分，建議提前劃位並買好札幌站鐵路便當上車享用；抵達函館後可先寄放行李或搭市電前往湯之川。",
+            mapQuery: "Hakodate Station",
+            extraMaps: []
+          },
+          {
+            time: "13:15",
+            category: "午餐・港灣",
+            catClass: "food",
+            stampTop: "午餐",
+            stampBot: "BAY AREA",
+            stampColor: "",
+            name: "金森紅磚倉庫（Lunch @ Bay Area）",
+            note: "紅磚倉庫群被白雪覆蓋超有異國氛圍，午餐可在倉庫內或旁邊的函館海鮮市場享用熱騰騰海鮮料理。",
+            mapQuery: "Kanemori Red Brick Warehouse",
+            extraMaps: []
+          },
+          {
+            time: "15:00",
+            category: "溫泉旅館",
+            catClass: "",
+            stampTop: "溫泉",
+            stampBot: "ONSEN",
+            stampColor: "matcha",
+            name: "湯之川溫泉 燈之湯（入住放行李・泡湯）",
+            note: "函館三大溫泉鄉之一，先辦理入住放好大件行李，輕鬆出門看晚上的花火與夜景。",
+            mapQuery: "Yunokawa Onsen Hakodate",
+            extraMaps: []
+          },
+          {
+            time: "18:00 - 21:00",
+            category: "冬夜限定",
+            catClass: "",
+            stampTop: "花火",
+            stampBot: "NIGHT VIEW",
+            stampColor: "",
+            name: "函館冬日花火大會（18:00）＆ 元町彩燈・函館山夜景（Last 21:00）",
+            note: "18:00 先看港邊冬夜煙火，接著沿八幡坂欣賞元町浪漫夜燈，再搭纜車上函館山看百萬夜景（留意纜車末班車時間）。",
+            mapQuery: "Motomachi Hakodate",
+            extraMaps: [
+              { label: "📍 函館山纜車山麓站", query: "Mount Hakodate Ropeway" }
+            ]
+          },
+          {
+            time: "21:15",
+            category: "靈魂晚餐",
+            catClass: "food",
+            stampTop: "必吃",
+            stampBot: "LUCKY PIERROT",
+            stampColor: "",
+            name: "幸運小丑漢堡（Lucky Pierrot 灣岸店 / 站前店）",
+            note: "函館限定靈魂美食！必點招牌「中華雞腿堡（チャイニーズチキンバーガー）」、起司肉醬薯條與濃厚奶昔。",
+            mapQuery: "Lucky Pierrot Marina Suehiro",
+            extraMaps: []
+          }
+        ]
+      },
+      {
+        day: "Day 5",
+        date: "2/✱✱ (一)",
+        title: "大啖帝王蟹・五稜郭雪白星形黃昏",
+        subtitle: "函館海鮮螃蟹大餐 → 五稜郭塔黃昏點燈 → 函太郎迴轉壽司",
+        hotel: "湯之川溫泉 燈之湯",
+        events: [
+          {
+            time: "12:00",
+            category: "豪華午餐",
+            catClass: "food",
+            stampTop: "螃蟹",
+            stampBot: "CRAB LUNCH",
+            stampColor: "",
+            name: "函館朝市 / 海鮮料理（Crab 螃蟹大餐）",
+            note: "推薦前往函館朝市「きくよ食堂」或螃蟹專賣店，現蒸帝王蟹、毛蟹與活釣烏賊刺身一次滿足。",
+            mapQuery: "Hakodate Morning Market",
+            extraMaps: []
+          },
+          {
+            time: "16:00",
+            category: "星形雪景",
+            catClass: "",
+            stampTop: "黃昏",
+            stampBot: "GORYOKAKU",
+            stampColor: "",
+            name: "五稜郭公園 ＆ 五稜郭塔（黃昏點燈時段）",
+            note: "約 16:30～17:00 日落藍調時刻登上五稜郭塔，可同時拍到雪白五芒星護城河與夢幻冬季點燈。",
+            mapQuery: "Goryokaku Tower",
+            extraMaps: []
+          },
+          {
+            time: "18:30",
+            category: "晚餐壽司",
+            catClass: "food",
+            stampTop: "壽司",
+            stampBot: "SUSHI",
+            stampColor: "",
+            name: "晚餐 @ 五稜郭公園前 / 函太郎迴轉壽司",
+            note: "函館發跡的超人氣職人迴轉壽司「函太郎（五稜郭公園店）」，食材新鮮厚切；附近也有多家拉麵與成吉思汗烤肉可選。",
+            mapQuery: "Kaitenzushi Kantaro Goryokaku Park",
+            extraMaps: []
+          }
+        ]
+      },
+      {
+        day: "Day 6",
+        date: "2/✱✱ (二)",
+        title: "返回札幌・北海道神宮雪雀與札幌雪祭",
+        subtitle: "特急北上札幌 → 圓山公園拍雪精靈 → 大通公園札幌雪祭",
+        hotel: "ANA Crowne Plaza Sapporo",
+        events: [
+          {
+            time: "08:56 - 12:41",
+            category: "JR 特急",
+            catClass: "transit",
+            stampTop: "北上",
+            stampBot: "JR HOKUTO",
+            stampColor: "brown",
+            name: "JR 特急北斗號（函館 → 札幌）",
+            note: "抵達札幌站後先回 ANA Crowne Plaza 寄放行李，輕裝出發下午行程。",
+            mapQuery: "Sapporo Station",
+            extraMaps: []
+          },
+          {
+            time: "14:00",
+            category: "神社・萌鳥",
+            catClass: "",
+            stampTop: "雪雀",
+            stampBot: "SHRINE",
+            stampColor: "matcha",
+            name: "北海道神宮 ＆ 圓山公園（尋找北海道長尾山雀／肥雀）",
+            note: "冬季圓山公園樹林間有機會巧遇圓滾滾的「雪之妖精」銀喉長尾山雀（シマエナガ），參拜後別忘了買神宮判官餅與限定御守。",
+            mapQuery: "Hokkaido Jingu",
+            extraMaps: []
+          },
+          {
+            time: "17:00",
+            category: "年度盛事",
+            catClass: "",
+            stampTop: "雪祭",
+            stampBot: "SNOW FEST",
+            stampColor: "",
+            name: "札幌雪祭（大通會場・薄野冰雕會場）＆ 狸小路 Shopping",
+            note: "2 月初正值札幌雪祭期間！入夜後巨大雪像打燈與光雕投影最震撼，逛完順路到狸小路藥妝店與百貨最後補貨。",
+            mapQuery: "Odori Park Sapporo",
+            extraMaps: [
+              { label: "📍 狸小路商店街", query: "Tanukikoji Shopping Street" }
+            ]
+          }
+        ]
+      },
+      {
+        day: "Day 7",
+        date: "2/✱✱ (三)",
+        title: "新千歲機場最後採買・滿載返港",
+        subtitle: "札幌退房 → 新千歲機場伴手禮衝刺 → HX ✱✱✱ 飛返香港",
+        hotel: "溫暖的家",
+        events: [
+          {
+            time: "11:30",
+            category: "機場購物",
+            catClass: "",
+            stampTop: "伴手禮",
+            stampBot: "SOUVENIR",
+            stampColor: "matcha",
+            name: "新千歲機場國內線航廈 2F 伴手禮大街",
+            note: "建議提早 3 小時到機場！六花亭、北菓樓、白色戀人、ROYCE'、美瑛選果玉米麵包與拉麵道場都在國內線航廈，買完再步行至國際線登機。",
+            mapQuery: "New Chitose Airport Domestic Terminal",
+            extraMaps: []
+          },
+          {
+            time: "15:20 - 20:40",
+            category: "返程航班",
+            catClass: "transit",
+            stampTop: "歸途",
+            stampBot: "FLIGHT",
+            stampColor: "brown",
+            name: "香港航空 HX ✱✱✱（CTS 新千歲 → HKG 香港）",
+            note: "帶著滿滿北海道冬日回憶與戰利品平安返抵香港！",
+            mapQuery: "Hong Kong International Airport",
+            extraMaps: []
+          }
+        ]
+      }
+    ];
+
+    // ==================== 2. 每日行程渲染邏輯 ====================
+    let activeDayIdx = 0;
+    const dayTabsEl = document.getElementById("dayTabs");
+    const dayContentEl = document.getElementById("dayContent");
+
+    function buildMapUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function renderDayTabs() {
+      dayTabsEl.innerHTML = itineraryData.map((item, idx) => `
+        <button class="day-tab ${idx === activeDayIdx ? "active" : ""}" data-idx="${idx}">
+          <span class="d-num">${item.day}</span>
+          <span class="d-date">${item.date}</span>
+        </button>
+      `).join("");
+
+      dayTabsEl.querySelectorAll(".day-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeDayIdx = Number(btn.dataset.idx);
+          renderDayTabs();
+          renderDayContent();
+          btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          window.scrollTo({ top: document.querySelector(".day-tabs-wrap").offsetTop - 4, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderDayContent() {
+      const d = itineraryData[activeDayIdx];
+      const cardsHtml = d.events.map(ev => {
+        const extraBtns = (ev.extraMaps || []).map(m =>
+          `<a class="map-btn secondary" href="${buildMapUrl(m.query)}" target="_blank" rel="noopener">${m.label}</a>`
+        ).join("");
+
+        return `
+          <article class="event-card">
+            <div class="washi-tape"></div>
+            <div class="stamp ${ev.stampColor}">
+              <span>${ev.stampTop}</span>
+              <small>${ev.stampBot}</small>
+            </div>
+            <div class="card-top-meta">
+              <span class="time-pill">🕒 ${ev.time}</span>
+              <span class="cat-tag ${ev.catClass}">${ev.category}</span>
+            </div>
+            <h3 class="place-title">${ev.name}</h3>
+            <div class="place-note">${ev.note}</div>
+            <div class="card-actions">
+              <a class="map-btn" href="${buildMapUrl(ev.mapQuery)}" target="_blank" rel="noopener">
+                📍 Google Maps 導航
+              </a>
+              ${extraBtns}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      dayContentEl.innerHTML = `
+        <div class="day-banner">
+          <div class="day-banner-left">
+            <h2>${d.day}｜${d.title}</h2>
+            <p>${d.subtitle}</p>
+          </div>
+          <div class="hotel-pill">🏨 ${d.hotel}</div>
+        </div>
+        <div class="timeline">${cardsHtml}</div>
+      `;
+    }
+
+    renderDayTabs();
+    renderDayContent();
+
+    // ==================== 3. 底部導覽分頁切換 ====================
+    const navBtns = document.querySelectorAll(".nav-btn");
+    const tabPages = document.querySelectorAll(".tab-page");
+
+    navBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+        navBtns.forEach(b => b.classList.remove("active"));
+        tabPages.forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(targetId).classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // ==================== 4. 匯率與記帳 (LocalStorage: hokkaido27.*) ====================
+    const KEY_RATES = "hokkaido27.rates";
+    const KEY_EXPENSES = "hokkaido27.expenses";
+    const KEY_CHECKS = "hokkaido27.checks";
+
+    const rateTwdEl = document.getElementById("rateTwd");
+    const rateHkdEl = document.getElementById("rateHkd");
+    const jpyInputEl = document.getElementById("jpyInput");
+    const previewTwdEl = document.getElementById("previewTwd");
+    const previewHkdEl = document.getElementById("previewHkd");
+    const expTitleEl = document.getElementById("expTitle");
+    const expCatEl = document.getElementById("expCat");
+    const expenseListEl = document.getElementById("expenseList");
+
+    let rates = JSON.parse(localStorage.getItem(KEY_RATES) || "null") || { twd: 0.215, hkd: 0.052 };
+    let expenses = JSON.parse(localStorage.getItem(KEY_EXPENSES) || "[]");
+
+    rateTwdEl.value = rates.twd;
+    rateHkdEl.value = rates.hkd;
+
+    function updatePreview() {
+      const jpy = parseFloat(jpyInputEl.value) || 0;
+      const rTwd = parseFloat(rateTwdEl.value) || 0;
+      const rHkd = parseFloat(rateHkdEl.value) || 0;
+      previewTwdEl.textContent = `NT$ ${Math.round(jpy * rTwd).toLocaleString()}`;
+      previewHkdEl.textContent = `HK$ ${(jpy * rHkd).toFixed(1)}`;
+    }
+
+    function saveRates() {
+      rates = {
+        twd: parseFloat(rateTwdEl.value) || 0.215,
+        hkd: parseFloat(rateHkdEl.value) || 0.052
+      };
+      localStorage.setItem(KEY_RATES, JSON.stringify(rates));
+      updatePreview();
+      renderExpenses();
+    }
+
+    rateTwdEl.addEventListener("input", saveRates);
+    rateHkdEl.addEventListener("input", saveRates);
+    jpyInputEl.addEventListener("input", updatePreview);
+
+    function renderExpenses() {
+      const rTwd = parseFloat(rateTwdEl.value) || 0;
+      const rHkd = parseFloat(rateHkdEl.value) || 0;
+      let sumJpy = 0;
+
+      if (expenses.length === 0) {
+        expenseListEl.innerHTML = `<div style="text-align:center;color:var(--primary-light);font-size:0.84rem;padding:16px 0;">尚無消費紀錄，輸入日幣金額即可開始記帳 ✍️</div>`;
+      } else {
+        expenseListEl.innerHTML = expenses.map((item, idx) => {
+          sumJpy += item.jpy;
+          const twd = Math.round(item.jpy * rTwd);
+          const hkd = (item.jpy * rHkd).toFixed(1);
+          return `
+            <div class="expense-item">
+              <div class="exp-info">
+                <div class="exp-title">${item.title}</div>
+                <div class="exp-sub">${item.cat} ・ ${item.time}</div>
+              </div>
+              <div class="exp-amounts">
+                <div class="exp-jpy">¥ ${item.jpy.toLocaleString()}</div>
+                <div class="exp-conv">NT$${twd.toLocaleString()} / HK$${hkd}</div>
+              </div>
+              <button class="del-btn" data-idx="${idx}" title="刪除">×</button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("totalJpy").textContent = `¥ ${sumJpy.toLocaleString()}`;
+      document.getElementById("totalTwd").textContent = `NT$ ${Math.round(sumJpy * rTwd).toLocaleString()}`;
+      document.getElementById("totalHkd").textContent = `HK$ ${(sumJpy * rHkd).toFixed(1)}`;
+
+      expenseListEl.querySelectorAll(".del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          expenses.splice(Number(btn.dataset.idx), 1);
+          localStorage.setItem(KEY_EXPENSES, JSON.stringify(expenses));
+          renderExpenses();
+        });
+      });
+    }
+
+    document.getElementById("addExpenseBtn").addEventListener("click", () => {
+      const jpy = parseFloat(jpyInputEl.value);
+      if (!jpy || jpy <= 0) {
+        jpyInputEl.focus();
+        return;
+      }
+      const title = expTitleEl.value.trim() || expCatEl.value;
+      const now = new Date();
+      const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      expenses.unshift({
+        jpy,
+        title,
+        cat: expCatEl.value,
+        time: timeStr
+      });
+
+      localStorage.setItem(KEY_EXPENSES, JSON.stringify(expenses));
+      jpyInputEl.value = "";
+      expTitleEl.value = "";
+      updatePreview();
+      renderExpenses();
+    });
+
+    document.getElementById("clearExpBtn").addEventListener("click", () => {
+      if (expenses.length === 0) return;
+      if (confirm("確定要清空所有消費紀錄嗎？")) {
+        expenses = [];
+        localStorage.setItem(KEY_EXPENSES, JSON.stringify(expenses));
+        renderExpenses();
+      }
+    });
+
+    updatePreview();
+    renderExpenses();
+
+    // ==================== 5. 行前清單 Checklist (LocalStorage: hokkaido27.checks) ====================
+    const defaultChecklist = [
+      { id: "c1", group: "📄 證件與票券", text: "護照（確認有效期 6 個月以上）", done: false },
+      { id: "c2", group: "📄 證件與票券", text: "Visit Japan Web 預先登錄截圖", done: false },
+      { id: "c3", group: "📄 證件與票券", text: "HX ✱✱✱ / HX ✱✱✱ 電子機票 & 飯店確認單", done: false },
+      { id: "c4", group: "📄 證件與票券", text: "JR 特急北斗號（札幌↔函館）指定席車票", done: false },
+      { id: "c5", group: "📄 證件與票券", text: "破冰船預約憑證 & 旅遊保險保單", done: false },
+      { id: "c6", group: "🧥 雪地保暖衣物", text: "防風防水羽絨外套（破冰船甲板必備）", done: false },
+      { id: "c7", group: "🧥 雪地保暖衣物", text: "發熱衣褲（洋蔥式穿法，室內暖氣很強）", done: false },
+      { id: "c8", group: "🧥 雪地保暖衣物", text: "防滑防水雪靴 ＆ 簡易冰爪", done: false },
+      { id: "c9", group: "🧥 雪地保暖衣物", text: "毛帽（遮耳）、圍巾、觸控防水手套", done: false },
+      { id: "c10", group: "🔌 電子與隨身小物", text: "日本上網 SIM 卡 / eSIM / 漫遊開通", done: false },
+      { id: "c11", group: "🔌 電子與隨身小物", text: "行動電源（低溫耗電快，務必放隨身手提行李）", done: false },
+      { id: "c12", group: "🔌 電子與隨身小物", text: "日圓現金、信用卡（綁定 Apple Pay / Suica）", done: false },
+      { id: "c13", group: "🔌 電子與隨身小物", text: "高保濕護唇膏、護手霜、暖暖包、墨鏡（防雪盲）", done: false }
+    ];
+
+    let checklist = JSON.parse(localStorage.getItem(KEY_CHECKS) || "null") || defaultChecklist;
+
+    function saveChecklist() {
+      localStorage.setItem(KEY_CHECKS, JSON.stringify(checklist));
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById("checklistContainer");
+      const groups = [...new Set(checklist.map(i => i.group))];
+
+      container.innerHTML = groups.map(grp => {
+        const itemsHtml = checklist
+          .filter(i => i.group === grp)
+          .map(item => `
+            <label class="check-item ${item.done ? "done" : ""}">
+              <input type="checkbox" data-id="${item.id}" ${item.done ? "checked" : ""}>
+              <span>${item.text}</span>
+            </label>
+          `).join("");
+        return `<div class="check-group-title">${grp}</div>${itemsHtml}`;
+      }).join("");
+
+      const doneCount = checklist.filter(i => i.done).length;
+      const totalCount = checklist.length;
+      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+
+      document.getElementById("checkCountBadge").textContent = `${doneCount} / ${totalCount}`;
+      document.getElementById("checkPercent").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.addEventListener("change", () => {
+          const target = checklist.find(i => i.id === cb.dataset.id);
+          if (target) {
+            target.done = cb.checked;
+            saveChecklist();
+            renderChecklist();
+          }
+        });
+      });
+    }
+
+    document.getElementById("addCheckBtn").addEventListener("click", () => {
+      const input = document.getElementById("newCheckInput");
+      const text = input.value.trim();
+      if (!text) return;
+      checklist.push({
+        id: "custom_" + Date.now(),
+        group: "✨ 自訂補充清單",
+        text,
+        done: false
+      });
+      input.value = "";
+      saveChecklist();
+      renderChecklist();
+    });
+
+    document.getElementById("newCheckInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("addCheckBtn").click();
+    });
+
+    renderChecklist();
+  </script>
+</body>
+</html>
